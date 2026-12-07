@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Mis solicitudes</h2>
+
+{% for solicitud in solicitudes %}
+    <div>
+        <h3>{{ solicitud.nombre }}</h3>
+        <p>{{ solicitud.comentarios }}</p>
+        <small>{{ solicitud.fecha }}</small>
+    </div>
+    <hr>
+{% empty %}
+    <p>Aún no tienes solicitudes.</p>
+{% endfor %}
+
+<a href="{% url 'formulario' %}">Enviar otra solicitud</a>
+<a href="{% url 'logout' %}">Cerrar sesión</a>
+{% endblock %}

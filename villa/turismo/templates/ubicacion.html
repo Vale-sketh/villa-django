@@ -1,0 +1,133 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .lugares-estilo{ max-width:1150px; margin:0 auto; padding:0 15px 40px; }
+  .lugares-estilo h1{ text-align:center; font-size:34px; color:#222; margin:10px 0 10px; }
+  .lugares-estilo .sub{ text-align:center; color:#444; font-size:18px; margin-bottom:20px; }
+  .mapa{ margin:20px 0; box-shadow:0 4px 15px rgba(0,0,0,0.1); border-radius:15px; overflow:hidden; }
+  .titulo-categoria{
+    text-align:center; font-size:26px; color:#0a5c2e;
+    margin:35px 0 18px; padding-bottom:8px; border-bottom:2px solid #e5e5e5;
+  }
+  .grid-lugares{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .tarjeta{
+    background:white; border:1px solid #e5e5e5; border-radius:12px;
+    overflow:hidden; padding-bottom:20px; text-align:center;
+  }
+  .tarjeta img{ width:100%; height:200px; object-fit:cover; display:block; background:#eee; }
+  .tarjeta h3{ font-size:20px; color:#222; margin:14px 0 8px; padding:0 14px; }
+  .tarjeta p{ color:#666; font-size:15px; padding:0 14px; line-height:1.5; }
+  .btn-maps, .btn-ruta{
+    display:block; text-align:center; padding:10px; margin:10px 20px 0 20px;
+    border-radius:8px; text-decoration:none; font-weight:bold;
+  }
+  .btn-maps{ background:#4285F4; color:white; }
+  .btn-ruta{ background:#0a5c2e; color:white; }
+  .buscador{ background:#FFF8F0; padding:20px; border-radius:15px; margin-top:20px; text-align:center; border:1px solid #e5e5e5; }
+  .buscador input{ width:70%; padding:10px; border-radius:8px; border:1px solid #ddd; }
+  .buscador button{ padding:10px 15px; background:#0a5c2e; color:white; border:none; border-radius:8px; cursor:pointer; }
+  @media(max-width:600px){ .grid-lugares{ grid-template-columns:1fr; } .buscador input{ width:100%; margin-bottom:10px; } }
+</style>
+
+<section class="lugares-estilo">
+  <h1>📍 Ubicación</h1>
+  <p class="sub">Encuentra los lugares destacados de Villa de Allende en Google Maps.</p>
+
+  <div class="mapa">
+    <iframe
+      src="https://www.google.com/maps?q=Villa%20de%20Allende%2C%20Estado%20de%20M%C3%A9xico&output=embed"
+      width="100%" height="350" style="border:0;" allowfullscreen loading="lazy">
+    </iframe>
+  </div>
+
+  <h2 class="titulo-categoria">🌄 Lugares turísticos de Villa de Allende</h2>
+  <p style="text-align:center; color:#666;">Da clic en un lugar para verlo en Maps.</p>
+
+  <div class="grid-lugares">
+
+    
+    <div class="tarjeta">
+      
+      <img src="{% static 'turismo/imagenes/l.jpeg' %}" alt="Centro de Villa de Allende">
+      <h3>Centro de Villa de Allende</h3>
+      <p>Gastronomía, artesanías y plaza principal.</p>
+      <a class="btn-maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Centro+Villa+de+Allende+Estado+de+Mexico">📍 Ver en Google Maps</a>
+      <a class="btn-ruta" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Centro+Villa+de+Allende">🚗 Cómo llegar</a>
+    </div>
+
+    
+    <div class="tarjeta">
+      
+      <img src="{% static 'turismo/imagenes/image35.jpg' %}" alt="Valle Escondido">
+      <h3>🏰 Castillo de Valle Escondido</h3>
+      <p>Castillo medieval entre bosques, ideal para fotos y XV años. Entrada aprox. $100.</p>
+      <a class="btn-maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Castillo+Valle+Escondido+Villa+de+Allende">📍 Ver en Google Maps</a>
+      <a class="btn-ruta" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Castillo+Valle+Escondido+Villa+de+Allende">🚗 Cómo llegar</a>
+      
+    </div>
+
+    
+    <div class="tarjeta">
+      <img src="{% static 'turismo/imagenes/i.jpg' %}" alt="Centro de Villa de Allende">
+      <h3>⛪ Iglesia de San José</h3>
+      <p>Templo principal desde 1554, con capilla de la Virgen de Guadalupe.</p>
+      <a class="btn-maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Iglesia+San+Jose+Villa+de+Allende">📍 Ver en Google Maps</a>
+      <a class="btn-ruta" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Iglesia+San+Jose+Villa+de+Allende">🚗 Cómo llegar</a>
+    </div>
+
+    
+    <div class="tarjeta">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80" alt="Parque Ecoturístico Chalmita">
+      <h3>🌲 Parque Ecoturístico Chalmita</h3>
+      <p>Senderismo y naturaleza en San Ildefonso.</p>
+      <a class="btn-maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Parque+Ecoturistico+Chalmita+Villa+de+Allende">📍 Ver en Google Maps</a>
+      <a class="btn-ruta" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Parque+Ecoturistico+Chalmita+Villa+de+Allende">🚗 Cómo llegar</a>
+    </div>
+
+    
+    <div class="tarjeta">
+      <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=800&q=80" alt="Artesanías mazahuas">
+      <h3>🧶 Artesanías Mazahuas</h3>
+      <p>Textiles bordados a mano y licores de fruta natural.</p>
+      <a class="btn-maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Mercado+de+artesanias+Villa+de+Allende">📍 Ver en Google Maps</a>
+      <a class="btn-ruta" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Mercado+Villa+de+Allende">🚗 Cómo llegar</a>
+    </div>
+
+    
+    <div class="tarjeta">
+      <img src="{% static 'turismo/imagenes/m.jpg' %}" alt="Ruta Mariposa Monarca">
+      <h3>🦋 Ruta Mariposa Monarca</h3>
+      <p>Villa de Allende forma parte de la Reserva de la Biósfera de la Mariposa Monarca.</p>
+      <a class="btn-maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Reserva+Biosfera+Mariposa+Monarca+Villa+de+Allende">📍 Ver en Google Maps</a>
+      <a class="btn-ruta" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Reserva+Mariposa+Monarca">🚗 Cómo llegar</a>
+    </div>
+
+    
+    <div class="tarjeta">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt="Gastronomía Villa de Allende">
+      <h3>🌮 Mercado y Gastronomía</h3>
+      <p>Mole, tamales, trucha y antojitos típicos del centro.</p>
+      <a class="btn-maps" target="_blank" href="https://www.bing.com/images/search?view=detailV2&ccid=Bzny9UmS&id=1FEE317E63B2E0D2CCC40B3EA11CB0424E204EDD&thid=OIP.Bzny9UmS7wBsJl8h0RALpgHaE1&mediaurl=https%3a%2f%2fwww.gustoxmexico.com%2fimages%2fCastillo-en-Mexico%2fcastillo-de-Villa-de-Allende.webp&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.0739f2f54992ef006c265f21d1100ba6%3frik%3d3U4gTkKwHKE%252bCw%26pid%3dImgRaw%26r%3d0&exph=564&expw=865&q=centro+de+villa+de+allende&FORM=IRPRST&ck=322FE99C00BA1BAE69814E69353BA36F&selectedIndex=27&itb=0">📍 Ver en Google Maps</a>
+      <a class="btn-ruta" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Mercado+Villa+de+Allende">🚗 Cómo llegar</a>
+    </div>
+  </div>
+
+  <div class="buscador">
+    <h3>¿Buscas otro lugar?</h3>
+    <input type="text" id="buscarLugar" placeholder="Ej: iglesia, mercado, presa...">
+    <button onclick="buscarEnMaps()">Buscar en Maps</button>
+  </div>
+</section>
+
+<script>
+function buscarEnMaps() {
+  let lugar = document.getElementById('buscarLugar').value;
+  if (lugar === "") { alert("Escribe un lugar"); return; }
+  let url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(lugar + " Villa de Allende");
+  window.open(url, "_blank");
+}
+</script>
+{% endblock %}

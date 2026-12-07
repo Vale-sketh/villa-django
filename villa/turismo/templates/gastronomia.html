@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .gastronomia .tarjetas {
+    align-items: stretch;
+  }
+
+  .gastronomia .tarjeta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gastronomia .tarjeta p {
+    flex: 1;
+  }
+
+  .tarjeta .boton{
+    display: block;
+    text-align: center;
+    margin: 12px 15px 15px;
+    background: #1a5c2a;
+    color: white;
+    padding: 10px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .tarjeta .boton:hover{
+    background: #14501f;
+  }
+</style>
+
+<section class="pantalla gastronomia">
+  <h1>Gastronomía</h1>
+  <p class="intro">Descubre los sabores y las recetas tradicionales de Villa de Allende.</p>
+
+  <div class="tarjetas tres">
+    <article class="tarjeta">
+      <img src="{% static 'turismo/imagenes/image16.jpeg' %}" alt="Platillos tradicionales de Villa de Allende">
+      <h2>Platillos</h2>
+      <p>Conoce algunos platillos tradicionales de Villa de Allende.</p>
+      <a class="boton" href="{% url 'recetas' %}#platillos">Ver recetas</a>
+    </article>
+    <article class="tarjeta">
+      <img src="{% static 'turismo/imagenes/image17.jpeg' %}" alt="Bebidas tradicionales">
+      <h2>Bebidas</h2>
+      <p>Descubre bebidas que forman parte de la gastronomía local.</p>
+      <a class="boton" href="{% url 'recetas' %}#bebidas">Ver recetas</a>
+    </article>
+    <article class="tarjeta">
+      <img src="{% static 'turismo/imagenes/image18.jpeg' %}" alt="Postres tradicionales">
+      <h2>Postres</h2>
+      <p>Conoce sabores y preparaciones de la región.</p>
+      <a class="boton" href="{% url 'recetas' %}#postres">Ver recetas</a>
+    </article>
+  </div>
+
+  <h2 id="bebidas-tradicionales">Bebidas tradicionales</h2>
+  <div class="tarjetas tres">
+    <article class="tarjeta">
+      <img src="{% static 'turismo/imagenes/image24.jpeg' %}" alt="Pulque tradicional">
+      <h2>Pulque</h2>
+      <p>Bebida tradicional elaborada a partir del aguamiel del maguey.</p>
+      <a class="boton" href="{% url 'recetas' %}#pulque">Ver receta</a>
+    </article>
+    <article class="tarjeta">
+      <img src="{% static 'turismo/imagenes/image25.jpeg' %}" alt="Cende, bebida de maíz">
+      <h2>Cende</h2>
+      <p>Bebida de maíz fermentado, parte de la tradición de la región.</p>
+      <a class="boton" href="{% url 'recetas' %}#cende">Ver receta</a>
+    </article>
+  </div>
+
+  <div style="text-align:center; margin:30px 0;"><a class="boton" href="{% url 'inicio' %}">← Regresar al Inicio</a></div>
+</section>
+{% endblock %}

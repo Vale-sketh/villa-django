@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  .boleto-contenedor {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  .boleto {
+    position: relative;
+    overflow: hidden;
+    border: 2px dashed #c99a3b;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fffdf6, #f3ead2);
+    box-shadow: 0 12px 30px rgba(27, 62, 35, .18);
+    color: #173c26;
+  }
+
+  .boleto-cabecera {
+    padding: 28px;
+    background: #17652b;
+    color: white;
+    text-align: center;
+  }
+
+  .boleto-cabecera p {
+    margin: 0 0 8px;
+    color: #f2d58c;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .boleto-cabecera h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+  }
+
+  .boleto-detalle {
+    padding: 26px 32px;
+  }
+
+  .boleto-folio {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #d6c89f;
+    font-size: 14px;
+  }
+
+  .boleto-nombre {
+    margin: 22px 0 5px;
+    color: #697366;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+
+  .boleto-detalle h2 {
+    margin: 0 0 20px;
+    font-family: Georgia, serif;
+  }
+
+  .boleto-comentario {
+    padding: 16px;
+    border-left: 4px solid #c99a3b;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .7);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .boleto-mensaje {
+    margin: 20px 0 0;
+    text-align: center;
+  }
+
+  .boleto-acciones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .boleto-acciones a,
+  .boleto-acciones button {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: #17652b;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .boleto-acciones .whatsapp {
+    background: #128c4a;
+  }
+
+  .boleto-aviso-whatsapp {
+    text-align: center;
+    color: #536153;
+    font-size: 14px;
+  }
+
+  @media print {
+    .barra,
+    footer,
+    .boleto-acciones {
+      display: none !important;
+    }
+
+    .boleto-contenedor {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .boleto {
+      box-shadow: none;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+</style>
+
+<section class="boleto-contenedor">
+  <article class="boleto">
+    <header class="boleto-cabecera">
+      <p>VILLA360 · Villa de Allende</p>
+      <h1>¡Gracias por compartir!</h1>
+    </header>
+    <div class="boleto-detalle">
+      <div class="boleto-folio">
+        <span><strong>Pase de visitante</strong></span>
+        <span>Folio #{{ boleto.folio }}</span>
+      </div>
+      <p class="boleto-nombre">Emitido para</p>
+      <h2>{{ boleto.nombre }}</h2>
+      <div class="boleto-folio">
+        <span>Fecha: {{ boleto.fecha }}</span>
+        <span>Destino: Villa de Allende</span>
+      </div>
+      <p class="boleto-nombre">Lo que compartiste</p>
+      <div class="boleto-comentario">{{ boleto.comentarios|default:"Comentario enviado" }}</div>
+      <p class="boleto-mensaje">Este boleto es un recuerdo digital de tu participación en nuestra comunidad.</p>
+    </div>
+  </article>
+  <div class="boleto-acciones">
+    <a class="whatsapp" href="{{ boleto.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Enviar boleto por WhatsApp</a>
+    <button type="button" onclick="window.print()">Imprimir boleto</button>
+    <a href="{% url 'inicio' %}">Volver al inicio</a>
+  </div>
+  <p class="boleto-aviso-whatsapp">WhatsApp abrirá el mensaje para que confirmes el envío.</p>
+</section>
+{% endblock %}

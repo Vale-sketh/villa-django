@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  .form-card {
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .form-card h1 {
+    text-align: center;
+    color: #1a5c2a;
+  }
+
+  .opciones {
+    text-align: center;
+    margin: 25px 0;
+    padding: 20px;
+    background: #f1f7f1;
+    border-radius: 12px;
+  }
+
+  .opciones a {
+    display: inline-block;
+    margin: 8px;
+    padding: 12px 18px;
+    background: #1a5c2a;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  .formulario p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+  }
+
+  .formulario label {
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .formulario input,
+  .formulario select,
+  .formulario textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .formulario button {
+    width: 100%;
+    background: #1a5c2a;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+
+  .mensaje-exito {
+    margin: 20px 0;
+    padding: 15px;
+    background: #dff0d8;
+    border: 1px solid #b5d6a7;
+    border-radius: 8px;
+    color: #27632c;
+    text-align: center;
+    font-weight: bold;
+  }
+</style>
+
+<div class="form-card">
+
+  <h1>Enviar una solicitud</h1>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="mensaje-exito">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% if not request.user.is_authenticated or mostrar_opciones_cuenta %}
+  <div class="opciones">
+    <h3>¿Cómo deseas continuar?</h3>
+
+    <p>Si ya tienes cuenta o deseas crear una:</p>
+
+    <a href="{% url 'registrarse' %}">Crear cuenta</a>
+
+    <a href="{% url 'iniciar_sesion' %}">Iniciar sesión</a>
+
+    <p>También puedes enviar tus comentarios sin registrarte.</p>
+  </div>
+  {% endif %}
+
+  {% if request.user.is_authenticated %}
+  <h2>Enviar comentario</h2>
+  {% else %}
+  <h2>Enviar comentarios como invitado</h2>
+  {% endif %}
+
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <p style="font-size:14px; color:#536153;">
+      El mensaje de WhatsApp incluirá tu nombre, comentario y el enlace único del boleto.
+      Se abrirá WhatsApp para que confirmes el envío.
+    </p>
+    <button type="submit">Enviar comentarios</button>
+  </form>
+
+  <p style="text-align:center;">
+    <a href="{% url 'inicio' %}">Volver al inicio</a>
+  </p>
+
+</div>
+
+{% endblock %}

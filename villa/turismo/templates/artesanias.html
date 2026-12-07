@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .bloque .boton{
+    display: inline-block;
+    margin-top: 15px;
+    background: #1a5c2a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .bloque .boton:hover{ background: #14501f; }
+</style>
+
+<section class="pantalla">
+  <h1>Artesenías</h1>
+  <div class="bloque">
+    <img src="{% static 'turismo/imagenes/image32.jpeg' %}">
+    <div>
+      <h2>Artesanías de Villa de Allende</h2>
+      <p>Conoce las expresiones artesanales y el trabajo de las personas de las comunidades.</p>
+      <a class="boton" href="{% url 'mas_artesanias' %}">Ver más artesanías →</a>
+    </div>
+  </div>
+  <div style="text-align:center; margin:30px 0;"><a class="boton" href="{% url 'inicio' %}">← Regresar al Inicio</a></div>
+</section>
+{% endblock %}

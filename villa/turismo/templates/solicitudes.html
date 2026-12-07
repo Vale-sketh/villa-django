@@ -1,0 +1,104 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  .wrap-tabla{
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 15px;
+  }
+  .wrap-tabla h1{
+    color: #1a5c2a;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .tabla{
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    font-size: 15px;
+  }
+  .tabla th{
+    background: #1a5c2a;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .tabla td{
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+  }
+  .tabla tr:hover{
+    background: #f7faf7;
+  }
+  .tabla tr:last-child td{
+    border-bottom: none;
+  }
+  /* Botones chiquitos y suaves */
+  .btn-editar, .btn-eliminar{
+    text-decoration: none;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin-right: 5px;
+    display: inline-block;
+  }
+  .btn-editar{
+    background: #eef6ef;
+    color: #1a5c2a;
+    border: 1px solid #c8e0c9;
+  }
+  .btn-eliminar{
+    background: #f8f8f8;
+    color: #666;
+    border: 1px solid #ddd;
+  }
+  .link-nuevo{
+    display: inline-block;
+    margin-top: 15px;
+    color: #1a5c2a;
+    font-weight: bold;
+    text-decoration: none;
+  }
+</style>
+
+<div class="wrap-tabla">
+<h1>📋 Registros guardados</h1>
+
+<table class="tabla">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Comentarios</th>
+      <th>Fecha</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in solicitudes %}
+    <tr>
+      <td>{{ s.nombre}}</td>
+      <td>{{ s.comentarios }}</td>
+      <td>{{ s.fecha }}</td>
+      <td>
+        <a class="btn-editar" href="{% url 'editar_solicitud' s.id %}">Editar</a>
+        <a class="btn-eliminar" href="{% url 'eliminar_solicitud' s.id %}">Eliminar</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" style="text-align:center;">No hay registros todavía.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<br>
+<a class="link-nuevo" href="{% url 'formulario' %}">Crear comentario</a>
+</div>
+{% endblock %}

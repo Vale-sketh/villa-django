@@ -1,0 +1,155 @@
+<link rel="stylesheet" href="pro.css">
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .lugares-estilo{
+    max-width:1150px; margin:0 auto; padding:0 15px 40px;
+  }
+  .lugares-estilo h1{
+    text-align:center; font-size:34px; color:#222; margin:10px 0 10px;
+  }
+  .lugares-estilo .sub{
+    text-align:center; color:#444; font-size:18px; margin-bottom:30px;
+  }
+  .titulo-categoria{
+    text-align:center; font-size:26px; color:#0a5c2e;
+    margin:35px 0 18px; padding-bottom:8px;
+    border-bottom:2px solid #e5e5e5;
+  }
+  .grid-lugares{
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px;
+  }
+  .card-lugar{
+    background:white; border:1px solid #e5e5e5; border-radius:12px;
+    overflow:hidden; text-align:center; padding-bottom:20px;
+    display:flex; flex-direction:column;
+  }
+  .card-lugar img{
+    width:100%; height:180px; object-fit:cover; display:block;
+  }
+  .card-lugar h3{ font-size:20px; color:#222; margin:14px 0 8px; padding:0 12px; }
+  .card-lugar p{ color:#666; font-size:15px; padding:0 14px; line-height:1.6; margin:6px 0; text-align:left; }
+  .tag{
+    display:inline-block; background:#eef6ef; color:#0a5c2e;
+    padding:4px 10px; border-radius:20px; font-size:13px; margin-top:12px;
+  }
+  .btn-regresar{
+    background:#0a5c2e; color:white; text-decoration:none;
+    padding:10px 22px; border-radius:6px; display:inline-block;
+    margin-top:15px; font-size:16px;
+  }
+  @media(max-width:900px){ .grid-lugares{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:550px){ .grid-lugares{ grid-template-columns:1fr; } }
+</style>
+
+<section class="lugares-estilo">
+  <h1>🧵 Más Artesanías de Villa de Allende</h1>
+  <p class="sub">Conoce cómo se hacen, qué significan y por qué son importantes para nuestra cultura</p>
+
+  <!-- BORDADOS -->
+  <h2 class="titulo-categoria">Bordados Mazahuas</h2>
+  <div class="grid-lugares">
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/b.jpeg' %}" alt="Blusa Bordada">
+      <div><span class="tag">Bordado • Hecho a mano</span></div>
+      <h3>1. Blusa Bordada</h3>
+      <p><b>¿Cómo se hace?</b> Se borda a mano sobre tela de manta con hilo de colores. Cada puntada se hace con mucha paciencia y cuidado.</p>
+      <p><b>¿Qué significa?</b> Las flores y animales bordados representan la naturaleza, el campo y la vida diaria de la comunidad mazahua. Cada dibujo cuenta una historia.</p>
+      <p><b>¿Cuándo se usa?</b> Se usa en fiestas patronales, bodas, bautizos y eventos importantes. Es un orgullo para quien la porta.</p>
+      <p><b>Materiales:</b> Tela de manta, hilo de algodón de colores y aguja.</p>
+      <p><b>Tiempo:</b> 1 a 2 semanas, dependiendo del tamaño del bordado.</p>
+    </article>
+
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/sv.jpg' %}" alt="Servilletas Bordadas">
+      <div><span class="tag">Bordado • Hecho a mano</span></div>
+      <h3>2. Servilletas Bordadas</h3>
+      <p><b>¿Cómo se hace?</b> Se bordan a mano con motivos de animales, flores y grecas mazahuas. Se usan hilos de muchos colores para que se vean alegres.</p>
+      <p><b>¿Qué significa?</b> Son un símbolo de hospitalidad. Cuando una familia recibe visitas, pone sus mejores servilletas bordadas en la mesa.</p>
+      <p><b>¿Para qué se usan?</b> Para cubrir las tortillas, adornar la mesa, envolver el pan y como regalo en fiestas.</p>
+      <p><b>Materiales:</b> Tela de manta, hilo de colores.</p>
+      <p><b>Tiempo:</b> 3 a 5 días por pieza.</p>
+    </article>
+
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/h.jpeg' %}" alt="Quexquémetl">
+      <div><span class="tag">Bordado • Hecho a mano</span></div>
+      <h3>3. Quexquémetl</h3>
+      <p><b>¿Cómo se hace?</b> Es una prenda tradicional que se borda con diseños que representan la identidad mazahua. Se teje y se borda totalmente a mano.</p>
+      <p><b>¿Qué significa?</b> Es una de las prendas más importantes de la mujer mazahua. Representa respeto, tradición y el orgullo de pertenecer a la comunidad.</p>
+      <p><b>¿Cuándo se usa?</b> En fiestas, ceremonias, danzas y celebraciones religiosas. Las abuelitas enseñan a las jóvenes a bordarlo para que no se pierda la tradición.</p>
+      <p><b>Materiales:</b> Manta, hilo de lana de colores.</p>
+      <p><b>Tiempo:</b> 2 a 3 semanas.</p>
+    </article>
+  </div>
+
+  <!-- ALFARERÍA -->
+  <h2 class="titulo-categoria">Alfarería y Barro</h2>
+  <div class="grid-lugares">
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/image40.jpg' %}" alt="Ollas de Barro">
+      <div><span class="tag">Barro • Hecho a mano</span></div>
+      <h3>1. Ollas de Barro</h3>
+      <p><b>¿Cómo se hace?</b> Se moldea el barro a mano, se deja secar al sol varios días y después se cuece en horno de leña. Así queda fuerte y lista para cocinar.</p>
+      <p><b>¿Por qué es especial?</b> La comida que se cocina en barro sabe diferente y más rica. Por eso en muchas casas todavía se usa para los frijoles, el mole y el atole.</p>
+      <p><b>¿Dónde se usa?</b> En las cocinas de Villa de Allende y en los puestos de comida tradicional.</p>
+      <p><b>Materiales:</b> Barro natural, agua y leña.</p>
+      <p><b>Tiempo:</b> 3 a 4 días.</p>
+    </article>
+
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/image0.jpg' %}" alt="Cazuelas y Platos">
+      <div><span class="tag">Barro • Hecho a mano</span></div>
+      <h3>2. Cazuelas y Platos</h3>
+      <p><b>¿Cómo se hace?</b> Se les da forma con las manos, se pulen para que queden lisas y se decoran con dibujos antes de meterlas al horno de leña.</p>
+      <p><b>¿Por qué es especial?</b> Cada cazuela es única, ninguna sale igual a otra porque todo se hace a mano. Sirven para cocinar y también para adornar.</p>
+      <p><b>¿Para qué se usan?</b> Para servir mole, arroz, salsas, frijoles y guisados en las fiestas del pueblo.</p>
+      <p><b>Materiales:</b> Barro natural, pinturas naturales.</p>
+      <p><b>Tiempo:</b> 2 a 3 días.</p>
+    </article>
+
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/image23.JPEG' %}" alt="Figuras Decorativas">
+      <div><span class="tag">Barro • Hecho a mano</span></div>
+      <h3>3. Figuras Decorativas</h3>
+      <p><b>¿Cómo se hace?</b> Son figuras de animales, personas y escenas del campo hechas a mano y pintadas con colores naturales.</p>
+      <p><b>¿Qué representan?</b> Representan la vida del campo, los animales que cuidan las familias y las tradiciones de Villa de Allende.</p>
+      <p><b>¿Para qué se usan?</b> Para adornar las casas, las tiendas y como recuerdos para los visitantes que quieren llevarse un pedacito del pueblo.</p>
+      <p><b>Materiales:</b> Barro, pinturas naturales.</p>
+      <p><b>Tiempo:</b> 2 a 4 días, según el tamaño.</p>
+    </article>
+  </div>
+
+  <!-- MADERA Y PALMA -->
+  <h2 class="titulo-categoria">Madera y Palma</h2>
+  <div class="grid-lugares">
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/image45.jpg' %}" alt="Canastas de Palma">
+      <div><span class="tag">Madera / Palma • Hecho a mano</span></div>
+      <h3>1. Canastas de Palma</h3>
+      <p><b>¿Cómo se hace?</b> Se trenza la palma seca a mano, se tiñe con colores naturales y se le da forma poco a poco. Es un trabajo que requiere mucha práctica.</p>
+      <p><b>¿Por qué es importante?</b> Antes no había bolsas de plástico, todo se llevaba en canastas. Las abuelitas las usaban para ir al mercado y para guardar las tortillas calientes.</p>
+      <p><b>¿Para qué se usan?</b> Para las tortillas, el mandado, guardar frutas, pan y como adorno en las cocinas.</p>
+      <p><b>Materiales:</b> Palma seca, tintes naturales.</p>
+      <p><b>Tiempo:</b> 1 a 3 días por canasta.</p>
+    </article>
+
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/image46.jpg' %}" alt="Juguetes de Madera">
+      <div><span class="tag">Madera • Hecho a mano</span></div>
+      <h3>2. Juguetes de Madera</h3>
+      <p><b>¿Cómo se hace?</b> Se tallan a mano con navaja y lija, y se pintan con colores brillantes. Trompos, carritos, baleros y yoyos.</p>
+      <p><b>¿Por qué son especiales?</b> Son los juguetes con los que jugaban los papás y abuelitos. No necesitan pilas ni internet, solo imaginación y ganas de jugar.</p>
+      <p><b>¿Para quién son?</b> Para niños y también para adultos que los compran como recuerdo de su infancia en el pueblo.</p>
+      <p><b>Materiales:</b> Madera natural, pintura de colores.</p>
+      <p><b>Tiempo:</b> 1 a 2 días por juguete.</p>
+    </article>
+  </div>
+
+  <div style="text-align:center; margin:30px 0;">
+    <a class="btn-regresar" href="{% url 'artesanias' %}">← Regresar a Artesanías</a>
+  </div>
+</section>
+{% endblock %}

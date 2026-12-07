@@ -1,0 +1,15 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+<h1>¿Eliminar este registro?</h1>
+<p><b>{{ solicitud.nombre }}</b> - {{ solicitud.comentarios }}</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" style="background:red; color:white;">Sí, eliminar</button>
+  <a href="{% url 'solicitudes' %}">No, regresar</a>
+</form>
+{% endblock %}

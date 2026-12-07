@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="pantalla portada" style="background-image: linear-gradient(90deg, #132c22b8, #132c2260), url('{% static 'turismo/imagenes/fo.png' %}');">
+  
+  <div class="portada-texto">
+    
+
+    <h1></h1>
+    <p></p>
+    
+  </div>
+</section>
+
+<nav class="accesos" aria-label="Secciones principales">
+  <a href="{% url 'formulario' %}"><span>▦</span>   Registro</a>
+  <a href="{% url 'costumbres' %}"><span>✿</span> Cultura</a>
+  <a href="{% url 'artesanias' %}"><span>▦</span> Artesanías</a>
+  <a href="{% url 'gastronomia' %}"><span>◉</span> Gastronomía</a>
+  <a href="{% url 'turismo' %}"><span>⌖</span> Turismo</a>
+  <a href="{% url 'ubicacion' %}"><span>📍</span> Ubicacion</a>
+</nav>
+
+{% endblock %}

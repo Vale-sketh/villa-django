@@ -1,0 +1,293 @@
+<link rel="stylesheet" href="pro.css">
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .lugares-estilo{ max-width:1150px; margin:0 auto; padding:0 15px 40px; }
+  .lugares-estilo h1{ text-align:center; font-size:34px; color:#222; margin:10px 0 10px; }
+  .lugares-estilo .sub{ text-align:center; color:#444; font-size:18px; margin-bottom:30px; }
+  .titulo-categoria{
+    text-align:center; font-size:26px; color:#0a5c2e;
+    margin:35px 0 18px; padding-bottom:8px; border-bottom:2px solid #e5e5e5;
+  }
+  .grid-recetas{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .card-lugar{
+    background:white; border:1px solid #e5e5e5; border-radius:12px;
+    overflow:hidden; padding-bottom:20px; display:flex; flex-direction:column;
+  }
+  .card-lugar img{ width:100%; height:200px; object-fit:cover; display:block; background:#eee; }
+  .card-lugar h3{ font-size:21px; color:#222; margin:14px 0 8px; padding:0 16px; text-align:center; }
+  .card-lugar h4{ font-size:16px; color:#0a5c2e; margin:14px 16px 5px; }
+  .card-lugar ul, .card-lugar ol{ line-height:1.6; color:#555; font-size:15px; padding-left:20px; padding-right:16px; margin:5px 0; }
+  .card-lugar p{ color:#666; font-size:15px; padding:0 16px; line-height:1.6; }
+  .tag{ display:inline-block; background:#eef6ef; color:#0a5c2e; padding:4px 10px; border-radius:20px; font-size:13px; margin:12px auto 0; }
+  .centro-tag{ text-align:center; }
+  .btn-regresar{ background:#0a5c2e; color:white; text-decoration:none; padding:10px 22px; border-radius:6px; display:inline-block; margin-top:15px; font-size:16px; }
+  @media(max-width:800px){ .grid-recetas{ grid-template-columns:1fr; } }
+</style>
+
+<section class="lugares-estilo">
+  <h1>🍽️ Recetas de Villa de Allende</h1>
+  <p class="sub">Los sabores tradicionales de nuestro pueblo</p>
+
+  
+  <h2 class="titulo-categoria">🍲 Platillos</h2>
+  <div class="grid-recetas">
+
+    <article class="card-lugar" id="barbacoa">
+      
+      <img src="{% static 'turismo/imagenes/p.webp' %}" alt="Barbacoa">
+      <div class="centro-tag"><span class="tag">Platillo • 6 porciones • 4 hrs</span></div>
+      <h3>1. Barbacoa de Borrego</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>1.5 kg de borrego (espaldilla y costilla)</li>
+        <li>4 chiles guajillo, 2 chiles ancho</li>
+        <li>1/2 cebolla, 4 dientes de ajo</li>
+        <li>1 cda de comino, 1 cdita de orégano, sal al gusto</li>
+        <li>4 hojas de laurel, 1 taza de vinagre blanco</li>
+        <li>Pencas de maguey u hojas de plátano para envolver</li>
+        <li>Para acompañar: cebolla picada, limón, cilantro y salsa verde</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Remoja los chiles en agua caliente 15 min, licúalos con cebolla, ajo, vinagre, comino y orégano. Cuela.</li>
+        <li>Unta la carne con el adobo, agrega sal y laurel. Reposa 1 hora en refrigeración.</li>
+        <li>Envuelve la carne en pencas de maguey o aluminio. Colócala en una olla con rejilla y un poco de agua abajo.</li>
+        <li>Cocina a fuego bajo 3 a 4 horas hasta que la carne se deshebre sola.</li>
+        <li>Deshebra, sirve en tacos con cebolla, cilantro, limón y salsa.</li>
+      </ol>
+    </article>
+
+    <article class="card-lugar" id="mole">
+      
+      <img src="{% static 'turismo/imagenes/a.jpg' %}" alt="Mole Rojo">
+      <div class="centro-tag"><span class="tag">Platillo • 6 porciones • 1.5 hrs</span></div>
+      <h3>2. Mole Rojo de Guajolote</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>1 guajolote o 1 kg de pollo en piezas</li>
+        <li>5 chiles guajillo, 3 chiles ancho, 2 chiles pasilla</li>
+        <li>2 jitomates, 1/2 cebolla, 3 dientes de ajo</li>
+        <li>1 tortilla tostada, 1 bolillo tostado</li>
+        <li>50 g de cacahuate, 50 g de ajonjolí, 1 tablilla de chocolate</li>
+        <li>1 raja de canela, 2 clavos, sal y azúcar al gusto</li>
+        <li>Arroz rojo y ajonjolí para servir</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Cuece el guajolote con sal, cebolla y ajo. Reserva el caldo.</li>
+        <li>Dora los chiles, jitomate, cebolla, ajo, tortilla, bolillo, cacahuate y ajonjolí.</li>
+        <li>Licúa todo con un poco de caldo hasta que quede espeso. Cuela.</li>
+        <li>Fríe el mole en una olla con aceite, agrega chocolate, canela y sal. Cocina 20 min moviendo.</li>
+        <li>Agrega la carne, deja hervir 10 min. Sirve con arroz y ajonjolí espolvoreado.</li>
+      </ol>
+    </article>
+
+    <article class="card-lugar" id="hongos">
+      
+      <img src="{% static 'turismo/imagenes/n.jpg' %}" alt="Sopa de Hongos">
+      <div class="centro-tag"><span class="tag">Platillo • 4 porciones • 40 min</span></div>
+      <h3>3. Sopa de Hongos de la Región</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>500 g de hongos (setas o champiñones) en tiras</li>
+        <li>2 jitomates, 1/2 cebolla, 2 dientes de ajo</li>
+        <li>2 chiles de árbol o 1 chile serrano</li>
+        <li>1 rama de epazote, 1 litro de caldo de pollo</li>
+        <li>1 cda de aceite, sal al gusto, limón</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Fríe cebolla y ajo, agrega jitomate picado y chile. Cocina 5 min.</li>
+        <li>Agrega los hongos, cocina 5 min hasta que suelten su jugo.</li>
+        <li>Vierte el caldo, agrega epazote y sal. Hierve 15 min a fuego medio.</li>
+        <li>Sirve caliente con gotas de limón y tortillas.</li>
+      </ol>
+    </article>
+  </div>
+
+  
+  <h2 class="titulo-categoria">🥤 Bebidas</h2>
+  <div class="grid-recetas">
+    <article class="card-lugar" id="atole">
+      
+      <img src="{% static 'turismo/imagenes/to.webp' %}" alt="Atole">
+      <div class="centro-tag"><span class="tag">Bebida • 6 tazas • 30 min</span></div>
+      <h3>1. Atole de Maíz</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>1 taza de masa de maíz o harina de maíz</li>
+        <li>1 litro de leche, 1 taza de agua</li>
+        <li>1 raja de canela, 1 piloncillo entero</li>
+        <li>1 cdita de vainilla, pizca de sal</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Disuelve la masa en la taza de agua fría, sin grumos.</li>
+        <li>Hierve la leche con canela y piloncillo hasta que se disuelva.</li>
+        <li>Agrega la masa disuelta en hilo, moviendo siempre para que no se pegue.</li>
+        <li>Cocina 15 min a fuego bajo hasta que espese. Agrega vainilla y sirve caliente.</li>
+      </ol>
+    </article>
+
+    <article class="card-lugar" id="cafe-olla">
+      
+      <img src="{% static 'turismo/imagenes/cafe.webp' %}" alt="Café de Olla">
+      <div class="centro-tag"><span class="tag">Bebida • 6 tazas • 20 min</span></div>
+      <h3>2. Café de Olla</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>1 litro de agua, 1 piloncillo en trozos</li>
+        <li>1 raja de canela, 2 clavos</li>
+        <li>5 cdas de café molido grueso</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Hierve el agua con piloncillo, canela y clavo hasta que se disuelva el piloncillo.</li>
+        <li>Agrega el café, apaga el fuego y tapa. Reposa 5 min.</li>
+        <li>Cuela con colador fino y sirve bien caliente.</li>
+      </ol>
+    </article>
+
+    <article class="card-lugar" id="ponche">
+      
+      <img src="{% static 'turismo/imagenes/ponche.webp' %}" alt="Ponche">
+      <div class="centro-tag"><span class="tag">Bebida • 8 tazas • 45 min</span></div>
+      <h3>3. Ponche de Frutas</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>2 litros de agua, 1 piloncillo</li>
+        <li>2 manzanas, 2 guayabas, 1 taza de tejocotes</li>
+        <li>1/2 taza de pasas, 1 raja de canela, 1 caña de azúcar en trozos</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Hierve el agua con piloncillo y canela.</li>
+        <li>Agrega tejocotes y caña, cocina 10 min.</li>
+        <li>Agrega manzanas, guayabas y pasas. Cocina 20 min más.</li>
+        <li>Sirve caliente con un poco de fruta en cada taza.</li>
+      </ol>
+    </article>
+  </div>
+
+  
+  <h2 class="titulo-categoria" id="postres">🍰 Postres</h2>
+  <div class="grid-recetas">
+    <article class="card-lugar" id="bunuelos">
+      
+      <img src="{% static 'turismo/imagenes/bi.jpg' %}" alt="Buñuelos">
+      <div class="centro-tag"><span class="tag">Postre • 12 piezas • 1 hr</span></div>
+      <h3>1. Buñuelos con Miel de Piloncillo</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>2 tazas de harina, 1 huevo, 1/2 taza de leche tibia</li>
+        <li>1 cda de mantequilla derretida, 1 pizca de sal</li>
+        <li>Aceite para freír, azúcar con canela para espolvorear</li>
+        <li>Para la miel: 1 piloncillo, 1 taza de agua, 1 raja de canela</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Mezcla harina, huevo, leche, mantequilla y sal. Amasa 10 min y reposa 30 min.</li>
+        <li>Haz bolitas, estíralas con rodillo hasta que queden delgadas y redondas.</li>
+        <li>Fríe en aceite caliente hasta que doren. Escurre y espolvorea azúcar con canela.</li>
+        <li>Para la miel: hierve piloncillo con agua y canela hasta que espese. Sirve los buñuelos bañados.</li>
+      </ol>
+    </article>
+
+    <article class="card-lugar" id="calabaza">
+      
+      <img src="{% static 'turismo/imagenes/dl.jpg' %}" alt="Dulce de Calabaza">
+      <div class="centro-tag"><span class="tag">Postre • 8 porciones • 1 hr</span></div>
+      <h3>2. Dulce de Calabaza</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>1 kg de calabaza de castilla en trozos con cáscara</li>
+        <li>2 piloncillos, 2 rajas de canela, 3 clavos</li>
+        <li>1 naranja en rodajas, 2 tazas de agua</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Hierve el agua con piloncillo, canela, clavo y naranja hasta hacer un almíbar.</li>
+        <li>Agrega la calabaza con la cáscara hacia abajo. Tapa y cocina a fuego bajo 45 min.</li>
+        <li>Voltea de vez en cuando para que se bañe en el almíbar.</li>
+        <li>Sirve tibia con un poco de almíbar encima.</li>
+      </ol>
+    </article>
+
+    <article class="card-lugar" id="arroz-leche">
+      
+      <img src="{% static 'turismo/imagenes/rr.webp' %}" alt="Arroz con Leche">
+      <div class="centro-tag"><span class="tag">Postre • 6 porciones • 40 min</span></div>
+      <h3>3. Arroz con Leche</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>1 taza de arroz, 2 tazas de agua, 1 raja de canela</li>
+        <li>1 lata de leche condensada, 1 lata de leche evaporada</li>
+        <li>1 taza de leche entera, canela en polvo y pasas al gusto</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Cuece el arroz con agua y canela hasta que se absorba el agua.</li>
+        <li>Agrega las tres leches y cocina a fuego bajo 20 min moviendo.</li>
+        <li>Retira la canela, agrega pasas y sirve con canela espolvoreada.</li>
+      </ol>
+    </article>
+  </div>
+
+  
+  <h2 class="titulo-categoria" id="pulque">🌵 Pulque</h2>
+  <div class="grid-recetas">
+    <article class="card-lugar">
+      
+      <img src="{% static 'turismo/imagenes/image24.jpeg' %}" alt="Pulque">
+      <div class="centro-tag"><span class="tag">Bebida tradicional • 4 vasos • 10 min + fermentación</span></div>
+      <h3>Pulque Curado de Guayaba</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>1 litro de pulque natural fresco</li>
+        <li>6 guayabas maduras, 3 cdas de azúcar</li>
+        <li>1/2 taza de agua, hielo al gusto</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Lava y corta las guayabas, licúalas con agua y azúcar hasta hacer un puré. Cuela.</li>
+        <li>Mezcla el puré con el pulque poco a poco, sin licuar fuerte para que no se corte.</li>
+        <li>Prueba de dulzor y ajusta el azúcar.</li>
+        <li>Sirve frío en vaso con hielo. Se debe tomar el mismo día.</li>
+      </ol>
+      <p><b>Tip:</b> El pulque natural se obtiene del aguamiel del maguey, que se raspa y se deja fermentar 1 a 2 días. En Villa de Allende se consume fresco y curado.</p>
+    </article>
+  </div>
+
+  
+  <h2 class="titulo-categoria" id="cende">🌽 Cende</h2>
+  <div class="grid-recetas">
+    <article class="card-lugar">
+      <!-- IMAGEN 11 - YA TIENE -->
+      <img src="{% static 'turismo/imagenes/image25.jpeg' %}" alt="Cende">
+      <div class="centro-tag"><span class="tag">Bebida tradicional • 6 vasos • 2 días de fermento</span></div>
+      <h3>Cende Tradicional de Maíz</h3>
+      <h4>Ingredientes:</h4>
+      <ul>
+        <li>500 g de maíz blanco, 2 litros de agua</li>
+        <li>1 piloncillo en trozos, 1 raja de canela</li>
+        <li>1 cda de azúcar para el fermento</li>
+      </ul>
+      <h4>Preparación:</h4>
+      <ol>
+        <li>Remoja el maíz una noche, enjuaga y muele con un poco de agua hasta hacer una masa ligera.</li>
+        <li>Hierve 2 litros de agua con piloncillo y canela. Agrega la masa disuelta y cocina 20 min moviendo hasta que espese como atole ligero. Deja enfriar.</li>
+        <li>Cuando esté tibio, agrega el azúcar y tapa con tela. Deja fermentar en lugar fresco 1 a 2 días.</li>
+        <li>Prueba: debe saber ligeramente ácido y dulce. Cuela, enfría y sirve con hielo.</li>
+      </ol>
+      <p><b>Tip:</b> No lo dejes más de 2 días o se pone muy ácido. Es bebida de la región mazahua, se toma fría.</p>
+    </article>
+  </div>
+
+  <div style="text-align:center; margin:30px 0;">
+    <a class="btn-regresar" href="{% url 'gastronomia' %}">← Regresar a Gastronomía</a>
+  </div>
+</section>
+{% endblock %}

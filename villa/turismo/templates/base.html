@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VILLA360 | Villa de Allende</title>
+  <link rel="stylesheet" href="{% static 'style/stilo.css' %}">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="{% url 'inicio' %}">✿ VILLA360</a>
+
+
+  <form class="busqueda" action="{% url 'buscar' %}" method="get">
+    <label for="buscar">Buscar</label>
+    <input id="buscar" name="q" type="text" placeholder="Buscar en el sitio..." required>
+    <button type="submit">Buscar</button>
+  </form>
+
+  <button class="language-btn" id="language-toggle" type="button" data-target="en" aria-label="Cambiar idioma a inglés">English</button>
+  <button class="menu-btn" onclick="document.body.classList.toggle('menu-abierto')" aria-label="Abrir menú">☰ MENÚ</button>
+  <nav class="menu">
+    <a href="{% url 'solicitudes' %}">Comentarios</a>
+    <a href="{% url 'formulario' %}">Registro</a>
+    <a href="{% url 'inicio' %}">Inicio</a>
+    <a href="{% url 'gastronomia' %}">Gastronomía</a>
+    <a href="{% url 'costumbres' %}">Costumbres</a>
+    <a href="{% url 'artesanias' %}">Artesanías</a>
+    <a href="{% url 'turismo' %}">Turismo</a>
+    <a href="{% url 'ubicacion' %}">Ubicación</a>
+    <a href="/admin/">Admin</a>
+  </nav>
+</header>
+
+<main>
+  {% block content %}
+  {% endblock %}
+</main>
+
+<footer><span>VILLA360</span> · Villa de Allende</footer>
+<div id="google_translate_element" class="translation-engine" aria-hidden="true"></div>
+<script src="{% static 'js/traduccion.js' %}"></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      let navigatingWithinAdmin = false;
+
+      document.addEventListener('click', function (event) {
+        const link = event.target.closest('a[href]');
+        if (!link || link.target === '_blank') {
+          return;
+        }
+
+        const destination = new URL(link.href, window.location.href);
+        navigatingWithinAdmin =
+          destination.origin === window.location.origin &&
+          destination.pathname.startsWith('/admin/');
+      });
+
+      document.addEventListener('submit', function () {
+        navigatingWithinAdmin = true;
+      });
+
+      window.addEventListener('pagehide', function () {
+        if (navigatingWithinAdmin) {
+          return;
+        }
+
+        const logoutForm = document.querySelector('#logout-form');
+        const csrfToken = logoutForm?.querySelector(
+          'input[name="csrfmiddlewaretoken"]'
+        )?.value;
+
+        if (logoutForm && csrfToken) {
+          navigator.sendBeacon(
+            logoutForm.action,
+            new URLSearchParams({ csrfmiddlewaretoken: csrfToken })
+          );
+        }
+      });
+    });
+  </script>
+{% endblock %}

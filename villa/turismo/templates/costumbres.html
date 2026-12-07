@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .lugares-estilo{
+    max-width:1150px; margin:0 auto; padding:0 15px 40px;
+  }
+  .lugares-estilo h1{
+    text-align:center; font-size:34px; color:#222; margin:10px 0 10px;
+  }
+  .lugares-estilo .sub{
+    text-align:center; color:#444; font-size:18px; margin-bottom:30px;
+  }
+
+  /* --- PRIMERA IMAGEN MAS CHICA Y BONITA --- */
+  .card-grande{
+    max-width:600px; margin:0 auto 25px auto;
+    background:#f8f8f8; border:1px solid #e5e5e5; border-radius:16px;
+    overflow:hidden; text-align:center; padding-bottom:20px;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+  }
+  .card-grande img{
+    width:100%; height:210px; object-fit:cover; display:block;
+  }
+  .card-grande h2{ font-size:24px; color:#222; margin:15px 0 8px; }
+  .card-grande p{ color:#555; padding:0 25px; font-size:16px; line-height:1.5; }
+
+  /* --- 4 TARJETAS IGUAL QUE LUGARES --- */
+  .grid-lugares{
+    display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:18px; align-items:start;
+  }
+  .card-lugar{
+    background:white; border:1px solid #e5e5e5; border-radius:12px;
+    overflow:hidden; text-align:center; padding-bottom:20px;
+  }
+  .card-lugar img{
+    width:100%; height:180px; object-fit:cover; display:block;
+  }
+  .card-lugar h3{ font-size:20px; color:#222; margin:14px 0 8px; }
+  .card-lugar p{ color:#666; font-size:15px; padding:0 14px; line-height:1.5; }
+
+  /* --- BOTON VER MAS --- */
+  .btn-ver-mas{
+    background:#0a5c2e; color:white; border:none;
+    padding:9px 18px; border-radius:20px; cursor:pointer;
+    margin-top:12px; font-size:14px;
+  }
+  .btn-ver-mas:hover{ background:#0d743a; }
+  .mas-info{
+    text-align:left; background:#f7f9f7; border-top:1px solid #e5e5e5;
+    margin:15px 14px 0; padding:14px; border-radius:10px; display:none;
+  }
+  .mas-info h4{ color:#0a5c2e; margin:12px 0 5px; font-size:15px; }
+  .mas-info h4:first-child{ margin-top:0; }
+  .mas-info p, .mas-info li{ color:#444; font-size:14px; line-height:1.6; }
+  .mas-info ul{ padding-left:18px; margin:5px 0; }
+  .mas-info .dato{ background:white; padding:10px; border-radius:8px; margin-top:10px; border-left:3px solid #0a5c2e; }
+
+  .btn-regresar{
+    background:#0a5c2e; color:white; text-decoration:none;
+    padding:10px 22px; border-radius:6px; display:inline-block;
+    margin-top:15px; font-size:16px;
+  }
+  .boton{
+    background:#222; color:white; text-decoration:none;
+    padding:10px 22px; border-radius:6px; display:inline-block;
+    margin-top:15px; font-size:16px; margin-left:10px;
+  }
+  @media(max-width:900px){ .grid-lugares{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:550px){
+    .grid-lugares{ grid-template-columns:1fr; }
+    .card-grande img{ height:180px; }
+  }
+</style>
+
+<section class="lugares-estilo">
+  <h1>Tradiciones y costumbres</h1>
+  <p class="sub">Conoce las tradiciones que forman parte de la identidad de Villa de Allende.</p>
+
+  <div class="card-grande">
+    <img src="{% static 'turismo/imagenes/image20.jpeg' %}" alt="Ofrenda Día de Muertos">
+    <h2>Nuestras tradiciones</h2>
+    <p>Conoce las tradiciones que forman parte de la identidad de Villa de Allende.</p>
+  </div>
+
+  <div class="grid-lugares">
+
+    <!-- 1. SAN ILDEFONSO -->
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/image29.jpg' %}" alt="San Ildefonso">
+      <h3>San Ildefonso</h3>
+      <p>La fiesta más representativa y grande de Villa de Allende, esta fiesta patronal se celebra el día 23 de enero tradicionalmente en el lugar conocido como la bendicion.</p>
+      <button class="btn-ver-mas" onclick="verMas(this)">Ver más información ↓</button>
+      <div class="mas-info">
+        <h4>📍 Historia del lugar</h4>
+        <p>San Ildefonso es una de las comunidades más tradicionales y mazahuas de Villa de Allende. Su gente conserva su lengua, sus bordados, sus danzas y sus fiestas. Su iglesia es el centro del pueblo.</p>
+        <h4>🎉 ¿Qué se hace en la fiesta?</h4>
+        <ul>
+          <li>Misa y procesión con la imagen de San Ildefonso</li>
+          <li>Danzas, música de banda y mariachi</li>
+          <li>La bendición, lugar tradicional de la celebración</li>
+          <li>Comida: barbacoa de borrego, mole, tamales y atole</li>
+          <li>Juegos, torito y baile en la noche</li>
+        </ul>
+        <h4>🚶 ¿Cómo llegar?</h4>
+        <p>Desde el centro de Villa de Allende en taxi o colectivo, como 15 a 20 minutos. Pregunta por "San Ildefonso".</p>
+        <div class="dato"><b>📅 Fecha:</b> 23 de enero<br><b>💰 Costo:</b> Entrada libre<br><b>💡 Tip:</b> Llega temprano, se llena. Lleva efectivo y suéter.</div>
+      </div>
+    </article>
+
+    <!-- 2. SAN JERONIMO -->
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/image30.jpeg' %}" alt="San Jerónimo">
+      <h3>San Jerónimo</h3>
+      <p>Una fiesta patronal que se celebra en el mes de septiembre festejando al santo patrón San Jerónimo Totoltepec.</p>
+      <button class="btn-ver-mas" onclick="verMas(this)">Ver más información ↓</button>
+      <div class="mas-info">
+        <h4>📍 Historia del lugar</h4>
+        <p>San Jerónimo Totoltepec es una comunidad donde la fiesta patronal es muy importante. La gente se organiza meses antes con cooperaciones, mayordomías y faenas para que todo salga bien.</p>
+        <h4>🎉 ¿Qué se hace en la fiesta?</h4>
+        <ul>
+          <li><b>Promesa:</b> la gente va caminando a cumplir su manda</li>
+          <li><b>Encuentro con otras imágenes:</b> llegan imágenes de otras comunidades</li>
+          <li><b>Víspera:</b> en la noche hay castillo, banda y baile</li>
+          <li>Misa, procesión y comida para todos los visitantes</li>
+        </ul>
+        <h4>🚶 ¿Cómo llegar?</h4>
+        <p>Desde el centro en taxi o colectivo hacia San Jerónimo Totoltepec. Pregunta en la base de taxis.</p>
+        <div class="dato"><b>📅 Fecha:</b> Mes de septiembre<br><b>💰 Costo:</b> Entrada libre<br><b>💡 Tip:</b> Si vas a la víspera, lleva chamarra, en la noche hace mucho frío.</div>
+      </div>
+    </article>
+
+    <!-- 3. SAN PABLO -->
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/image31.jpg' %}" alt="San Pablo">
+      <h3>San Pablo</h3>
+      <p>Una de las más conocidas por su aportación de sus comunidades de alrededor que apoyan para que se lleve a cabo la fiesta tradicional en honor a San Pablo Apóstol y San Pedro.</p>
+      <button class="btn-ver-mas" onclick="verMas(this)">Ver más información ↓</button>
+      <div class="mas-info">
+        <h4>📍 Historia del lugar</h4>
+        <p>La fiesta de San Pablo es muy reconocida por su forma tradicional de festejar y porque muchas comunidades de alrededor se unen para apoyarla. Es un ejemplo de cómo en Villa de Allende la fiesta la hace todo el pueblo, no solo una comunidad.</p>
+        <h4>🎉 ¿Qué se hace en la fiesta?</h4>
+        <ul>
+          <li>Misa en honor a San Pablo Apóstol y San Pedro</li>
+          <li>Procesión con las imágenes y bandas</li>
+          <li>Cooperación de las comunidades vecinas con comida y adornos</li>
+          <li>Danzas, torito, baile y juegos</li>
+        </ul>
+        <h4>🚶 ¿Cómo llegar?</h4>
+        <p>Desde el centro en taxi o colectivo. Pregunta por San Pablo, todos lo conocen.</p>
+        <div class="dato"><b>📅 Fecha:</b> Fiesta patronal de San Pablo<br><b>💰 Costo:</b> Entrada libre<br><b>💡 Tip:</b> Prueba la comida que regalan las comunidades, es parte de la tradición.</div>
+      </div>
+    </article>
+
+    <!-- 4. VESTIMENTA MAZAHUA -->
+    <article class="card-lugar">
+      <img src="{% static 'turismo/imagenes/image28.jpeg' %}" alt="Vestimenta Mazahua">
+      <h3>Vestimenta Mazahua</h3>
+      <p>En San José Villa de Allende existen varios tipos de ropa pero las más representativas son las mazahuas.</p>
+      <button class="btn-ver-mas" onclick="verMas(this)">Ver más información ↓</button>
+      <div class="mas-info">
+        <h4>📍 Historia</h4>
+        <p>La vestimenta mazahua es la más representativa de Villa de Allende. La hacen las mujeres mazahuas a mano, con bordados de flores y colores que significan la naturaleza, el campo y su historia. Cada bordado es diferente, no hay dos iguales.</p>
+        <h4>👗 ¿Qué lleva la vestimenta?</h4>
+        <ul>
+          <li><b>Blusa bordada:</b> con flores de colores, hecha a mano</li>
+          <li><b>Enredo o falda:</b> de lana o tela, con faja</li>
+          <li><b>Quexquémitl:</b> capa bordada que se pone sobre los hombros</li>
+          <li><b>Rebozo:</b> para cargar a los bebés y para el frío</li>
+          <li><b>Aretes y collares:</b> tradicionales de la región</li>
+        </ul>
+        <h4>🛍️ ¿Dónde comprarla?</h4>
+        <p>En el centro, en el mercado y directamente con las artesanas en San Ildefonso y otras comunidades. Así apoyas directo a quien la hace.</p>
+        <div class="dato"><b>💰 Costo:</b> Varía según el bordado, pregunta el precio antes.<br><b>💡 Tip:</b> No regatees mucho, cada prenda tarda días o semanas en hacerse a mano.</div>
+      </div>
+    </article>
+
+  </div>
+
+  <div style="text-align:center; margin:30px 0;">
+    <a class="btn-regresar" href="{% url 'inicio' %}">← Regresar al Inicio</a>
+    
+  </div>
+</section>
+
+<script>
+function verMas(boton){
+  var info = boton.nextElementSibling;
+  if(info.style.display === "block"){
+    info.style.display = "none";
+    boton.textContent = "Ver más información ↓";
+  } else {
+    info.style.display = "block";
+    boton.textContent = "Ocultar información ↑";
+  }
+}
+</script>
+{% endblock %}

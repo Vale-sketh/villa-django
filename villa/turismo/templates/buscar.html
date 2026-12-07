@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .wrap{ max-width:900px; margin:30px auto; padding:0 15px; }
+  .card{ background:white; border:1px solid #e5e5e5; border-radius:12px; padding:20px; margin-bottom:15px; }
+  .card h3{ margin:0 0 8px; }
+  .card p{ color:#666; }
+  .card img{ width:100%; max-height:300px; object-fit:cover; border-radius:10px; margin-bottom:10px; }
+  .btn{ background:#0a5c2e; color:white; padding:8px 18px; border-radius:6px; text-decoration:none; display:inline-block; margin-top:10px; }
+</style>
+
+<div class="wrap">
+  <h1 style="text-align:center;">Resultados para "{{ q }}"</h1>
+
+  {% if paginas %}
+    {% for p in paginas %}
+      <div class="card">
+        <h3>{{ p.titulo }}</h3>
+        <img src="{% static p.imagen %}">
+        <p>{{ p.descripcion }}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p style="text-align:center;">No encontré nada para "{{ q }}". Prueba con: chalmita, presa, turismo, gastronomía, artesanías, ubicación, costumbres.</p>
+    <div style="text-align:center;"><a class="btn" href="{% url 'inicio' %}">← Regresar al Inicio</a></div>
+  {% endif %}
+</div>
+{% endblock %}
